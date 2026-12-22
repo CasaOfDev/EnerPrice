@@ -28,8 +28,8 @@ The built-in `nl_day_ahead_prices.generate_dashboard_yaml` action is an alternat
 
 ## Sources
 
-- [EnerPrice releases](https://github.com/LenFaki/EnerPrice/releases)
-- [Attribute and ApexCharts examples](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/README.md#apexcharts-example)
-- [Dashboard recipes](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/dashboard-recipes.md)
-- [Generator action schema](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/custom_components/nl_day_ahead_prices/services.yaml)
+- [EnerPrice releases](https://github.com/CasaOfDev/EnerPrice/releases)
+- [Attribute and ApexCharts examples](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/README.md#apexcharts-example)
+- [Dashboard recipes](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/dashboard-recipes.md)
+- [Generator action schema](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/custom_components/nl_day_ahead_prices/services.yaml)
 - [ApexCharts Card official repository and configuration](https://github.com/RomRider/apexcharts-card)

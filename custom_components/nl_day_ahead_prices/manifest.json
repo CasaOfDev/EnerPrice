@@ -6,10 +6,10 @@
     "@LenFaki"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/LenFaki/EnerPrice",
+  "documentation": "https://github.com/CasaOfDev/EnerPrice",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/LenFaki/EnerPrice/issues",
+  "issue_tracker": "https://github.com/CasaOfDev/EnerPrice/issues",
   "requirements": [],
   "version": "2.7.10"
 }
