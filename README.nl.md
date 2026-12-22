@@ -1,10 +1,20 @@
 <p align="center">
+  <a href="https://casaofdev.eu/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CasaOfDev/.github/main/profile/donker.svg">
+      <img src="https://raw.githubusercontent.com/CasaOfDev/.github/main/profile/licht.svg" width="208" alt="Casa of Dev">
+    </picture>
+  </a>
+</p>
+
+<p align="center"><strong>Waar ideeën thuiskomen.</strong> · <a href="https://casaofdev.eu/">casaofdev.eu</a></p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/CasaOfDev/EnerPrice/main/brand/enerprice-header-nl.png" alt="EnerPrice — Be wise. Use EnerPrice. — Grote Nederlandse dynamische stroomaanbieders, samen in EnerPrice" width="100%">
 </p>
 
+<h1 align="center">EnerPrice</h1>
 <p align="center"><strong>Be wise. Use EnerPrice.</strong></p>
-
-# EnerPrice
 
 **Taal:** [English](README.md) | Nederlands
 
