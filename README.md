@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LenFaki/EnerPrice/main/brand/enerprice-header-en.png" alt="EnerPrice — Be wise. Use EnerPrice. — Major Dutch dynamic electricity suppliers, together in EnerPrice" width="100%">
+  <img src="https://raw.githubusercontent.com/CasaOfDev/EnerPrice/main/brand/enerprice-header-en.png" alt="EnerPrice — Be wise. Use EnerPrice. — Major Dutch dynamic electricity suppliers, together in EnerPrice" width="100%">
 </p>
 
 <p align="center"><strong>Be wise. Use EnerPrice.</strong></p>
@@ -29,15 +29,15 @@ with `prices_today` / `prices_tomorrow` in EUR/kWh. Includes an
 
 [Release notes](docs/releases/v2.7.9.md) · [User guide](docs/enerprice-v2-6-user-guide.md) · [Documentation index](docs/README.md)
 
-[![GitHub Release](https://img.shields.io/github/v/release/LenFaki/EnerPrice?style=flat-square)](https://github.com/LenFaki/EnerPrice/releases)
-[![ZIP downloads (latest release)](https://img.shields.io/github/downloads/LenFaki/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
-[![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/LenFaki/EnerPrice)
+[![GitHub Release](https://img.shields.io/github/v/release/CasaOfDev/EnerPrice?style=flat-square)](https://github.com/CasaOfDev/EnerPrice/releases)
+[![ZIP downloads (latest release)](https://img.shields.io/github/downloads/CasaOfDev/EnerPrice/latest/nl_day_ahead_prices.zip?style=flat-square&label=ZIP%20downloads&sort=semver)](docs/download-statistics.md)
+[![Status](https://img.shields.io/badge/status-stable-green.svg?style=flat-square)](https://github.com/CasaOfDev/EnerPrice)
 [![HACS default](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://github.com/hacs/default/pull/12330)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Custom%20Integration-18BCF2?logo=homeassistant&logoColor=white&style=flat-square)](https://www.home-assistant.io/)
-[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LenFaki&repository=EnerPrice&category=integration)
-[![Tests](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/ci.yml)
-[![HACS validation](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hacs.yml)
-[![Hassfest](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/LenFaki/EnerPrice/actions/workflows/hassfest.yml)
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=CasaOfDev&repository=EnerPrice&category=integration)
+[![Tests](https://github.com/CasaOfDev/EnerPrice/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CasaOfDev/EnerPrice/actions/workflows/ci.yml)
+[![HACS validation](https://github.com/CasaOfDev/EnerPrice/actions/workflows/hacs.yml/badge.svg?branch=main)](https://github.com/CasaOfDev/EnerPrice/actions/workflows/hacs.yml)
+[![Hassfest](https://github.com/CasaOfDev/EnerPrice/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/CasaOfDev/EnerPrice/actions/workflows/hassfest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20EnerPrice-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/lenfaki)
 
@@ -96,13 +96,13 @@ The maintainer defines the requirements, runs the integration in a real
 Home Assistant setup, reports problems and directs development. AI assistance
 does not guarantee code quality or correctness: please review the code and
 configuration for your own use, and report reproducible issues on
-[GitHub Issues](https://github.com/LenFaki/EnerPrice/issues).
+[GitHub Issues](https://github.com/CasaOfDev/EnerPrice/issues).
 
 Feedback, bug reports and contributions are welcome.
 
 ## Previously Known As NL Day Ahead Prices
 
-EnerPrice was previously named **NL Day Ahead Prices**. The GitHub repository is now `LenFaki/EnerPrice`, while the Home Assistant
+EnerPrice was previously named **NL Day Ahead Prices**. The GitHub repository is now `CasaOfDev/EnerPrice`, while the Home Assistant
 integration domain remains `nl_day_ahead_prices` for backwards compatibility. Existing v1.x unique IDs,
 entity IDs, automations, and dashboards are not renamed by this release.
 

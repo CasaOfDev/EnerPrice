@@ -1,6 +1,6 @@
 # EnerPrice documentation / Documentatie
 
-Current branch documentation: **v2.7.9**. The [GitHub releases page](https://github.com/LenFaki/EnerPrice/releases)
+Current branch documentation: **v2.7.9**. The [GitHub releases page](https://github.com/CasaOfDev/EnerPrice/releases)
 shows the published version; preparing documentation in a PR does not publish a release.
 
 | Subject / Onderwerp | Documentation / Documentatie |

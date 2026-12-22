@@ -52,7 +52,7 @@ jobs:
   release:
     needs: lint-test
     if: >-
-      github.repository == 'LenFaki/EnerPrice' &&
+      github.repository == 'CasaOfDev/EnerPrice' &&
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest

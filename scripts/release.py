@@ -22,7 +22,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 MANIFEST = "custom_components/nl_day_ahead_prices/manifest.json"
-REPOSITORY = "LenFaki/EnerPrice"
+REPOSITORY = "CasaOfDev/EnerPrice"
 INSTALL_ASSET = "nl_day_ahead_prices.zip"
 INTEGRATION_DIRECTORY = "custom_components/nl_day_ahead_prices"
 SEMVER = re.compile(

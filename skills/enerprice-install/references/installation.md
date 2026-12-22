@@ -28,10 +28,10 @@ Manual alternative: copy the repository's `custom_components/nl_day_ahead_prices
 
 Use the release selector and fetch the matching tagged documentation:
 
-- [Published releases](https://github.com/LenFaki/EnerPrice/releases)
-- [Installation and configuration baseline](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/README.md#installation)
-- [User guide EN](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-user-guide.md)
-- [Handleiding NL](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-gebruikershandleiding.md)
-- [Supplier setup](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/supplier-selection-2026-12-04.md)
-- [NextEnergy bonus limits](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/nextenergy-solar-bonus.md)
-- [Download asset layout and counting](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/download-statistics.md)
+- [Published releases](https://github.com/CasaOfDev/EnerPrice/releases)
+- [Installation and configuration baseline](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/README.md#installation)
+- [User guide EN](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-user-guide.md)
+- [Handleiding NL](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-gebruikershandleiding.md)
+- [Supplier setup](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/supplier-selection-2026-12-04.md)
+- [NextEnergy bonus limits](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/nextenergy-solar-bonus.md)
+- [Download asset layout and counting](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/download-statistics.md)

@@ -42,9 +42,9 @@ Read `solar_scenario_available` and relevant reasons such as `power_measurements
 
 ## Sources
 
-- [Releases: choose the installed version](https://github.com/LenFaki/EnerPrice/releases)
-- [EN guide: inputs and diagnostics](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-user-guide.md)
-- [NL guide](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-gebruikershandleiding.md)
-- [Smart Setup and grid sign convention](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/dashboard-recipes.md)
-- [Belgian limitations](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/docs/belgium-support-plan.md)
-- [Price sensor keys and attributes](https://github.com/LenFaki/EnerPrice/blob/v2.7.6/custom_components/nl_day_ahead_prices/sensor.py)
+- [Releases: choose the installed version](https://github.com/CasaOfDev/EnerPrice/releases)
+- [EN guide: inputs and diagnostics](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-user-guide.md)
+- [NL guide](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/enerprice-v2-6-gebruikershandleiding.md)
+- [Smart Setup and grid sign convention](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/dashboard-recipes.md)
+- [Belgian limitations](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/docs/belgium-support-plan.md)
+- [Price sensor keys and attributes](https://github.com/CasaOfDev/EnerPrice/blob/v2.7.6/custom_components/nl_day_ahead_prices/sensor.py)
