@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.7.11 - 2026-12-23
+
+### Dutch electricity tax / Nederlandse energiebelasting
+
+- Apply the official Dutch standard electricity tax for the first two bands (up to 10,000 kWh/year): EUR 0.1108/kWh incl. VAT in 2026 and EUR 0.1065/kWh from 1 January 2027, per Europe/Amsterdam delivery interval ([Staatscourant 2026 no. 41510, Article V](https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.pdf#page=4)).
+- Existing saved tax values stay fixed, including values equal to the old default. Enable **Automatic standard energy tax (up to 10,000 kWh)** in integration options to switch automatically; new entries without a stored rate use automatic tax. Manual rates remain supported.
+- Cover the year boundary in the external import feed, chart exports, planning and Daily Advisor; preserve Belgian wholesale mode, export prices, supplier fees and configured VAT. Add bilingual documentation and 24 regression tests.
+- Nederlands: schakel bij bestaande installaties **Automatisch standaardtarief energiebelasting (t/m 10.000 kWh)** in via de integratieopties. Een opgeslagen bedrag wordt niet stilzwijgend aangepast. Met automatisch aan geldt EUR 0,1065/kWh incl. btw vanaf 1 januari 2027, ook voor de prijsvoorspelling.
+
+### Maintenance
+
+- Document supplier audit findings in registry revision 5 without changing tariff amounts or verification dates.
+- Update repository links and branding to CasaOfDev/EnerPrice; the Home Assistant domain and HACS ZIP filename remain unchanged.
+
 ## 2.7.10 - 2026-12-16
 
 - Add a dedicated net export price sensor for external integrations with Dutch contract tariffs in EUR/kWh per interval. Solar-only bonuses are excluded for battery planning.
