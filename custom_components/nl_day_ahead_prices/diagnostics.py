@@ -25,13 +25,13 @@ async def async_get_config_entry_diagnostics(
     options = {**entry.data, **entry.options}
     # Allowlist configuration diagnostics; do not export tokens, names or arbitrary user data.
     options = {key: value for key, value in options.items() if key in {
-        "selected_supplier", "supplier_tariff_updates", "price_resolution", "energy_tax", "vat",
+        "selected_supplier", "supplier_tariff_updates", "price_resolution", "energy_tax", "energy_tax_automatic", "vat",
         "enable_entsoe", "primary_provider", "country", "currency",
     } and isinstance(value, (str, int, float, bool))}
     supplier = None
     registry_sections = pricing_metadata(entry)
     if wholesale_only(entry):
-        options = {key: value for key, value in options.items() if key not in {"selected_supplier", "energy_tax", "vat", "supplier_tariff_updates"}}
+        options = {key: value for key, value in options.items() if key not in {"selected_supplier", "energy_tax", "energy_tax_automatic", "vat", "supplier_tariff_updates"}}
     else:
         supplier = _selected_supplier_profile(entry)
         manager = getattr(coordinator, "registry_manager", None)

@@ -34,7 +34,8 @@
           "daily_advisor_enabled": "Enable Daily Advisor (preview)",
           "supplier_tariff_updates": "Supplier tariff updates",
           "price_resolution": "Price interval",
-          "energy_tax": "Energy tax per kWh",
+          "energy_tax_automatic": "Automatic standard energy tax (up to 10,000 kWh)",
+          "energy_tax": "Fixed energy tax per kWh incl. VAT (when automatic is off)",
           "energy_tax_incl_vat": "Energy tax including VAT",
           "supplier_markup_excl_vat": "Supplier markup excluding VAT",
           "vat": "VAT"

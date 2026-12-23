@@ -407,8 +407,18 @@ Confirmed contract choices do not take fees from the automatic registry. See als
 - `selected_supplier`: default `Zonneplan`
 - `supplier_tariff_updates`: **Automatic (recommended)** or **Bundled only**; default Automatic
 - `price_resolution`: default `auto`
-- `energy_tax`: default `0.1108` EUR/kWh, including VAT
+- `energy_tax_automatic`: standard Dutch electricity tax (up to 10,000 kWh/year), resolved per delivery interval
+- `energy_tax`: fixed EUR/kWh including VAT when automatic is disabled
 - `vat`: default `0.21`
+
+The bundled standard electricity tax is €0.1108/kWh incl. VAT for 2026 and
+€0.1065/kWh from 1 January 2027 (Europe/Amsterdam), based on
+[Staatscourant 2026, no. 41510, Article V](https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.pdf#page=4).
+This applies to both first tax bands; it is not progressive annual billing.
+Existing saved rates (including legacy rates equal to the old default) remain fixed
+unless you explicitly enable automatic tax in the options. New configurations
+without a stored rate use the standard rate. Future statutory rates require a
+bundled tariff update; this does not change VAT, gas, export or supplier fees.
 
 Automatic retrieves the centrally maintained, validated EnerPrice tariff registry,
 at most once per 24 hours. It does not scrape supplier websites. Bundled only uses

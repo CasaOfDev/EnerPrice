@@ -12,6 +12,7 @@ from .contract_pricing import (
     supplier_contract_export_price,
     zonneplan_export_price,
 )
+from .energy_tax import standard_energy_tax
 from .models import PriceEntry
 from .supplier_profiles import SupplierProfile
 from .supplier_profiles import normalize_supplier_profile as _normalize_supplier_profile
@@ -19,7 +20,7 @@ from .supplier_registry import MARKET_TIMEZONE, get_supplier_tariff, market_date
 
 
 def all_in_entries_for_supplier(
-    prices: list[PriceEntry], energy_tax: float, supplier_profile: SupplierProfile, vat: float,
+    prices: list[PriceEntry], energy_tax: float | None, supplier_profile: SupplierProfile, vat: float,
     *, tariffs_by_date: dict[date, SupplierProfile] | None = None,
 ) -> list[PriceEntry]:
     """Use the applicable local-date tariff; keep custom overrides constant."""
@@ -35,12 +36,13 @@ def all_in_entries_for_supplier(
             if day not in profiles_by_date:
                 profiles_by_date[day] = get_supplier_tariff(profile.key, day, mode=supplier_profile.tariff_registry_mode) or profile
             profile = profiles_by_date[day]
-        entries.append(PriceEntry(item.time, calculate_all_in_price(item.price, energy_tax, profile, vat)))
+        tax = standard_energy_tax(item.time) if energy_tax is None else energy_tax
+        entries.append(PriceEntry(item.time, calculate_all_in_price(item.price, tax, profile, vat)))
     return entries
 
 
 def build_all_in_price_attributes_for_supplier(
-    prices: list[PriceEntry], energy_tax: float, supplier_profile: SupplierProfile, vat: float,
+    prices: list[PriceEntry], energy_tax: float | None, supplier_profile: SupplierProfile, vat: float,
 ) -> list[dict[str, Any]]:
     """Preserve the public time/price schema with interval-date tariffs."""
     return [item.as_attribute() for item in all_in_entries_for_supplier(prices, energy_tax, supplier_profile, vat)]

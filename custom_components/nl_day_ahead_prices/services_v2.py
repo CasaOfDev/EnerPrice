@@ -36,7 +36,7 @@ from .market import pricing_metadata, wholesale_only
 from .market_dashboard import generate_market_dashboard_yaml
 from .models import PriceEntry, current_price
 from .planning import plan_appliance, plan_battery, plan_ev_charging, plan_export, plan_heating
-from .sensor import _energy_tax, _selected_supplier_profile, _vat
+from .sensor import _energy_tax_override, _selected_supplier_profile, _vat
 from .smart_energy import build_smart_energy_advice
 
 SERVICE_SCHEMAS = {
@@ -338,7 +338,7 @@ def _prices(coordinator, price_type: str, include_sell_fee: bool) -> list[PriceE
         return export_entries_for_supplier(
             coordinator.data.result.prices, profile, _vat(entry), include_fee=include_sell_fee
         )
-    return all_in_entries_for_supplier(coordinator.data.result.prices, _energy_tax(entry), profile, _vat(entry))
+    return all_in_entries_for_supplier(coordinator.data.result.prices, _energy_tax_override(entry), profile, _vat(entry))
 
 
 def _serialize(value: Any) -> Any:

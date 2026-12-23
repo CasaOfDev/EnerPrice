@@ -154,7 +154,7 @@ def _requires_reload(previous: dict, current: dict) -> bool:
         POWERPEERS_FLAGS,
         POWERPEERS_NUMBERS,
     )
-    pricing_keys = ("selected_supplier", "price_resolution", "energy_tax", "energy_tax_incl_vat", "vat",
+    pricing_keys = ("selected_supplier", "price_resolution", "energy_tax", "energy_tax_incl_vat", "energy_tax_automatic", "vat",
                     "custom_supplier_name", CONF_POWERPEERS_CONFIRMED, CONF_SUPPLIER_CONTRACT_CONFIRMED,
                     *POWERPEERS_NUMBERS, *POWERPEERS_FLAGS, *NEXTENERGY_SOLAR_BONUS_FLAGS)
     if any(previous.get(key) != current.get(key) for key in pricing_keys):
