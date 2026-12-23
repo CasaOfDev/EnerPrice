@@ -10,7 +10,7 @@ from .analysis.chart_export import apexcharts_yaml, export_prices
 from .calculations import all_in_entries_for_supplier
 from .const import DOMAIN
 from .market import pricing_metadata, wholesale_only
-from .sensor import _energy_tax, _selected_supplier_profile, _vat
+from .sensor import _energy_tax_override, _selected_supplier_profile, _vat
 
 EXPORT_SERVICE = "export_chart_data"
 CONFIG_SERVICE = "generate_apexcharts_config"
@@ -66,7 +66,7 @@ def async_register_services(hass: HomeAssistant) -> None:
         if price_type == "all_in":
             entry = coordinator.entry
             prices = all_in_entries_for_supplier(
-                prices, _energy_tax(entry), _selected_supplier_profile(entry), _vat(entry)
+                prices, _energy_tax_override(entry), _selected_supplier_profile(entry), _vat(entry)
             )
         from .analysis.periods import find_price_periods
         from .const import (

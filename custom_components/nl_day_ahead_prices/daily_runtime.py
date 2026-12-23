@@ -114,13 +114,13 @@ class DailyAdviceRuntime:
         return result
 
     def _snapshot(self, language):
-        from .sensor import _energy_tax, _selected_supplier_profile, _vat
+        from .sensor import _energy_tax_override, _selected_supplier_profile, _vat
 
         coordinator = self.coordinator
         options = {**coordinator.entry.data, **coordinator.entry.options}
         data = coordinator.data
         profile = _selected_supplier_profile(coordinator.entry)
-        tax, vat = _energy_tax(coordinator.entry), _vat(coordinator.entry)
+        tax, vat = _energy_tax_override(coordinator.entry), _vat(coordinator.entry)
         # Retain the source object as well as its identity so identities cannot
         # be reused while an executor job still owns the previous snapshot.
         raw = tuple(data.result.prices) if data else ()

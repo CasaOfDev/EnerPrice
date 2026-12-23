@@ -398,7 +398,7 @@ def advice_runtime(monkeypatch):
     monkeypatch.setattr(services.dt_util, "now", lambda: NOW)
     profile = normalize_supplier_profile({"key": "custom", "name": "Custom", "purchase_fee_import": .02, "purchase_fee_includes_vat": True})
     services._selected_supplier_profile.return_value = profile
-    services._energy_tax.return_value = .1
+    services._energy_tax_override.return_value = .1
     services._vat.return_value = .21
     prices = prices_for_day()
     all_in = all_in_entries_for_supplier(prices, .1, profile, .21)

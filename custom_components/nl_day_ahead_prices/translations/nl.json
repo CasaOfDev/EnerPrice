@@ -34,7 +34,8 @@
           "daily_advisor_enabled": "Daily Advisor inschakelen (preview)",
           "supplier_tariff_updates": "Leverancierstarieven bijwerken",
           "price_resolution": "Prijsinterval",
-          "energy_tax": "Energiebelasting per kWh",
+          "energy_tax_automatic": "Automatisch standaardtarief energiebelasting (t/m 10.000 kWh)",
+          "energy_tax": "Vast tarief energiebelasting per kWh incl. btw (als automatisch uitstaat)",
           "energy_tax_incl_vat": "Energiebelasting inclusief btw",
           "supplier_markup_excl_vat": "Leveranciersopslag exclusief btw",
           "vat": "BTW"

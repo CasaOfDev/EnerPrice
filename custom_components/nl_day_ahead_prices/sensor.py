@@ -48,8 +48,6 @@ from .const import (
     CONF_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT,
     CONF_CUSTOM_SUPPLIER_NAME,
     CONF_ELECTRIC_EFFICIENCY,
-    CONF_ENERGY_TAX,
-    CONF_ENERGY_TAX_INCL_VAT,
     CONF_EXTENDED_ATTRIBUTES,
     CONF_FLEXIBLE_LOAD_POWER_W,
     CONF_GAS_EFFICIENCY,
@@ -75,7 +73,6 @@ from .const import (
     DEFAULT_CUSTOM_SELL_MARKET_PRICE_INCLUDES_VAT,
     DEFAULT_CUSTOM_SUPPLIER_NAME,
     DEFAULT_ELECTRIC_EFFICIENCY,
-    DEFAULT_ENERGY_TAX,
     DEFAULT_GAS_EFFICIENCY,
     DEFAULT_GAS_KWH_PER_M3,
     DEFAULT_SELECTED_SUPPLIER,
@@ -87,6 +84,7 @@ from .const import (
 )
 from .contract_pricing import CONTRACT_SUPPLIERS, POWERPEERS, powerpeers_profile, supplier_contract_profile
 from .coordinator import NLDayAheadPricesCoordinator
+from .energy_tax import energy_tax_override, standard_energy_tax
 from .market import BE_PRICE_KEYS, pricing_metadata, wholesale_only, wholesale_profile
 from .models import (
     PriceData,
@@ -204,11 +202,15 @@ def _entry_options(entry: ConfigEntry) -> dict[str, Any]:
     return {**entry.data, **entry.options}
 
 
-def _energy_tax(entry: ConfigEntry) -> float:
+def _energy_tax_override(entry: ConfigEntry) -> float | None:
     if wholesale_only(entry):
         return 0.0
-    options = _entry_options(entry)
-    return float(options.get(CONF_ENERGY_TAX, options.get(CONF_ENERGY_TAX_INCL_VAT, DEFAULT_ENERGY_TAX)))
+    return energy_tax_override(_entry_options(entry))
+
+
+def _energy_tax(entry: ConfigEntry) -> float:
+    tax = _energy_tax_override(entry)
+    return standard_energy_tax(dt_util.now()) if tax is None else tax
 
 
 def _vat(entry: ConfigEntry) -> float:
@@ -286,7 +288,7 @@ def _all_in_entries(data: PriceData, entry: ConfigEntry, prices: list | None = N
         return data.result.prices if prices is None else prices
     return all_in_entries_for_supplier(
         data.result.prices if prices is None else prices,
-        _energy_tax(entry), _selected_supplier_profile(entry), _vat(entry),
+        _energy_tax_override(entry), _selected_supplier_profile(entry), _vat(entry),
     )
 
 

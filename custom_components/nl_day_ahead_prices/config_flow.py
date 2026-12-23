@@ -49,6 +49,7 @@ from .const import (
     CONF_ELECTRIC_EFFICIENCY,
     CONF_ENABLE_ENTSOE,
     CONF_ENERGY_TAX,
+    CONF_ENERGY_TAX_AUTOMATIC,
     CONF_ENERGY_TAX_INCL_VAT,
     CONF_ENTSOE_API_TOKEN,
     CONF_FLEXIBLE_LOAD_NAME,
@@ -107,6 +108,7 @@ from .contract_pricing import (
     validate_powerpeers,
     validate_supplier_contract,
 )
+from .energy_tax import automatic_energy_tax, standard_energy_tax
 from .market import COUNTRIES, market_country, validate_market
 from .price_resolution import PRICE_RESOLUTION_AUTO, PRICE_RESOLUTION_HOURLY, PRICE_RESOLUTION_QUARTER_HOUR
 from .remote_registry import STORAGE_KEY
@@ -540,8 +542,11 @@ class NLDayAheadPricesOptionsFlow(config_entries.OptionsFlow):
                     )
                 ),
                 vol.Optional(
+                    CONF_ENERGY_TAX_AUTOMATIC, default=automatic_energy_tax(data),
+                ): bool,
+                vol.Optional(
                     CONF_ENERGY_TAX,
-                    default=data.get(CONF_ENERGY_TAX, data.get(CONF_ENERGY_TAX_INCL_VAT, DEFAULT_ENERGY_TAX)),
+                    default=data.get(CONF_ENERGY_TAX, data.get(CONF_ENERGY_TAX_INCL_VAT, standard_energy_tax())),
                 ): vol.All(vol.Coerce(float), vol.Range(min=0)),
                 vol.Optional(CONF_VAT, default=data.get(CONF_VAT, DEFAULT_VAT)): vol.All(
                     vol.Coerce(float), vol.Range(min=0, max=1)

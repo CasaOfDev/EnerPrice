@@ -388,7 +388,7 @@ async def test_response_service_disabled_local_only_and_cannot_mutate_data(adapt
         "voluptuous": {"Schema": lambda value: value, "Optional": lambda value, **kwargs: value, "In": lambda value: value},
         "homeassistant.core": {"HomeAssistant": object, "ServiceCall": object, "SupportsResponse": SimpleNamespace(ONLY="only")},
         "homeassistant.helpers.config_validation": {"boolean": bool},
-        "custom_components.nl_day_ahead_prices.sensor": {"_energy_tax": Mock(), "_selected_supplier_profile": Mock(), "_vat": Mock()},
+        "custom_components.nl_day_ahead_prices.sensor": {"_energy_tax_override": Mock(), "_selected_supplier_profile": Mock(), "_vat": Mock()},
         "custom_components.nl_day_ahead_prices.services_v2": {"async_register_v2_services": Mock()},
     }
     for name, attrs in modules.items():

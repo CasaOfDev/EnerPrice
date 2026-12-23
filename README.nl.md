@@ -332,8 +332,19 @@ Zie [Powerpeers instellen](docs/powerpeers-tariff-review.md). Belangrijke NL-opt
 - `selected_supplier`;
 - `supplier_tariff_updates`: Automatisch of Alleen meegeleverd;
 - `price_resolution`: automatisch, uur of kwartier;
-- `energy_tax`;
+- `energy_tax_automatic`: automatisch standaardtarief energiebelasting (t/m 10.000 kWh per jaar), per leveringsinterval;
+- `energy_tax`: vast tarief incl. btw als automatisch uitstaat;
 - `vat`.
+
+Het meegeleverde standaardtarief is € 0,1108/kWh incl. btw in 2026 en
+€ 0,1065/kWh vanaf 1 januari 2027 (Europe/Amsterdam), volgens
+[Staatscourant 2026, nr. 41510, artikel V](https://zoek.officielebekendmakingen.nl/stcrt-2026-41510.pdf#page=4).
+Dit geldt voor beide eerste schijven; het is geen progressieve jaarafrekening.
+Bestaande opgeslagen tarieven (ook als ze gelijk zijn aan het oude standaardtarief)
+blijven vast totdat je automatisch expliciet inschakelt in de opties. Nieuwe
+configuraties zonder opgeslagen tarief gebruiken het standaardtarief. Toekomstige
+wettelijke tarieven vereisen een update; btw, gas, teruglevering en
+leveranciersvergoedingen veranderen hierdoor niet.
 
 De all-in formule is:
 
