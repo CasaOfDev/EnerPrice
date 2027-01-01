@@ -631,3 +631,31 @@ def test_cached_ordinary_prices_keep_live_current_interval_and_missing_tomorrow(
     monkeypatch.setattr(module.dt_util, "now", lambda: prices[1].time)
     assert sensor.native_value == pytest.approx(first + .0121)
     assert module._average_tomorrow(sensor.coordinator.data, prices[0].time, sensor.entry, sensor.coordinator) is None
+
+
+@pytest.mark.parametrize("extended", [False, True])
+def test_price_advisor_core_attributes(sensor_module, monkeypatch, extended):
+    """Dashboard advice stays available without enabling extended chart data."""
+    prices = day_prices("2026-09-08", 15)
+    monkeypatch.setattr(sensor_module.dt_util, "now", lambda: prices[12].time)
+    sensor = make_sensor(sensor_module, prices, extended=extended)
+    sensor.entity_description = next(item for item in sensor_module.SENSORS if item.key == "price_advisor")
+    sensor.coordinator.hass = SimpleNamespace(config=SimpleNamespace(language="nl"))
+    cache = {}
+
+    def cached_analysis(key, factory):
+        if key not in cache:
+            cache[key] = factory()
+        return cache[key]
+
+    sensor.coordinator.cached_analysis = cached_analysis
+    attrs = sensor.extra_state_attributes
+    state = sensor.native_value
+    advice = cache["v2:nl:price_advisor"]
+    assert state == advice["state"]
+    for field in ("title", "summary", "recommendation"):
+        assert attrs[field] and attrs[field] == advice[field]
+    for field in ("next_better_time", "next_better_price"):
+        assert attrs[field] == advice[field]
+    assert ("day_median" in attrs) is extended
+    assert "state" not in attrs
