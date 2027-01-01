@@ -11,7 +11,7 @@ import gc
 import logging
 import sys
 from contextlib import contextmanager
-from threading import get_ident
+from threading import Lock, get_ident
 from time import perf_counter, thread_time
 
 
@@ -45,6 +45,21 @@ def _gc_snapshot():
         tuple(item["collections"] for item in stats),
         tuple(item["collected"] for item in stats),
     )
+
+
+_WARNING_INTERVAL = 1800.0
+_last_warning: dict[str, float] = {}
+_warning_lock = Lock()
+
+
+def _warning_due(label: str) -> bool:
+    """Limit each advisor independently across worker threads."""
+    with _warning_lock:
+        now = perf_counter()
+        if label in _last_warning and now - _last_warning[label] < _WARNING_INTERVAL:
+            return False
+        _last_warning[label] = now
+        return True
 
 
 @contextmanager
@@ -104,23 +119,31 @@ def profile_advisor_gc(label: str, logger: logging.Logger, threshold_ms: float =
         gc.callbacks.remove(on_gc)
         elapsed = (perf_counter() - started) * 1000
         if elapsed >= threshold_ms:
+            thread_ms = (thread_time() - started_cpu) * 1000
+            if _warning_due(label):
+                logger.warning(
+                    "EnerPrice %s slow: %.1f ms elapsed, %.1f ms thread CPU, "
+                    "%.1f ms estimated off-CPU, %.1f ms GC wall (included in elapsed).",
+                    label, elapsed, thread_ms, max(0.0, elapsed - thread_ms), sum(wall_ms),
+                )
+        if elapsed >= threshold_ms and logger.isEnabledFor(logging.DEBUG):
             count_after, collections_after, collected_after = _gc_snapshot()
             peak_after = _peak_rss_mib()
             blocks_after = _allocated_blocks()
-            logger.warning(
+            logger.debug(
                 "EnerPrice %s GC profile: elapsed %.1f ms; thread CPU %.1f ms; "
                 "GC wall ms by generation: %s; GC CPU ms by generation: %s; "
                 "GC events: %s; collected objects: %s; uncollectable objects: %s.",
                 label,
                 elapsed,
-                (thread_time() - started_cpu) * 1000,
+                thread_ms,
                 tuple(round(value, 1) for value in wall_ms),
                 tuple(round(value, 1) for value in cpu_ms),
                 tuple(events),
                 tuple(collected),
                 tuple(uncollectable),
             )
-            logger.warning(
+            logger.debug(
                 "EnerPrice %s GC pressure: counters before/after %s -> %s; "
                 "thresholds %s; cumulative collections delta %s; "
                 "cumulative collected delta %s; peak RSS MiB before/after %s -> %s "
@@ -134,7 +157,7 @@ def profile_advisor_gc(label: str, logger: logging.Logger, threshold_ms: float =
                 peak_before,
                 peak_after,
             )
-            logger.warning(
+            logger.debug(
                 "EnerPrice %s GC trigger context: gen2 start sites %s; "
                 "process-wide allocated blocks before/after %s -> %s "
                 "(net snapshots, not total allocations or EnerPrice ownership).",
