@@ -998,6 +998,22 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
             return f"nl_day_ahead_{self.entity_description.key}"
         return f"nl_day_ahead_prices_{self.entity_description.key}"
 
+    def _cached_v2_analysis(self, key: str) -> dict[str, Any]:
+        """Share the localized analysis between state and dashboard attributes."""
+        language = self.coordinator.hass.config.language
+        return self.coordinator.cached_analysis(
+            f"v2:{language}:{key}",
+            lambda: _v2_data(
+                key,
+                self.coordinator.data,
+                dt_util.now(),
+                self.entry,
+                language,
+                _cached_all_in_entries(self.coordinator, self.coordinator.data, self.entry),
+                _cached_sell_entries(self.coordinator, self.coordinator.data, self.entry),
+            ),
+        )
+
     @property
     def native_value(self) -> Any:
         """Return sensor value."""
@@ -1008,20 +1024,7 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
         if self.entity_description.analysis_key:
             if self.entity_description.analysis_key.startswith("v2:"):
                 key = self.entity_description.analysis_key.removeprefix("v2:")
-                language = self.coordinator.hass.config.language
-                result = self.coordinator.cached_analysis(
-                    f"v2:{language}:{key}",
-                    lambda: _v2_data(
-                        key,
-                        self.coordinator.data,
-                        dt_util.now(),
-                        self.entry,
-                        language,
-                        _cached_all_in_entries(self.coordinator, self.coordinator.data, self.entry),
-                        _cached_sell_entries(self.coordinator, self.coordinator.data, self.entry),
-                    ),
-                )
-                value = result["state"]
+                value = self._cached_v2_analysis(key)["state"]
             else:
                 value = _analysis_value(
                     self.entity_description.analysis_key,
@@ -1129,6 +1132,10 @@ class NLDayAheadPriceSensor(CoordinatorEntity[NLDayAheadPricesCoordinator], Sens
                 }
             base.update(_cached_value(self.coordinator, "nextenergy_solar_bonus_attributes", bonus_attributes))
         if not self.coordinator.runtime_options[CONF_EXTENDED_ATTRIBUTES]:
+            if self.entity_description.analysis_key == "v2:price_advisor":
+                advice = self._cached_v2_analysis("price_advisor")
+                for field in ("title", "summary", "recommendation", "next_better_time", "next_better_price"):
+                    base[field] = advice.get(field)
             return base
 
         now = dt_util.now()
