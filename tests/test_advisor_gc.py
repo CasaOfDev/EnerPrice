@@ -12,7 +12,7 @@ from custom_components.nl_day_ahead_prices.advisor_gc import profile_advisor_gc
 def test_gc_profile_records_collected_objects_and_unregisters(caplog):
     logger = logging.getLogger("test.enerprice.gc")
     callbacks_before = tuple(gc.callbacks)
-    with caplog.at_level(logging.WARNING, logger=logger.name):
+    with caplog.at_level(logging.DEBUG, logger=logger.name):
         with profile_advisor_gc("Daily Advisor", logger, threshold_ms=0):
             callback = gc.callbacks[-1]
             callback("start", {"generation": 2})
@@ -50,8 +50,8 @@ def test_gc_pressure_uses_bounded_counters_without_scanning_objects(monkeypatch)
     logger = Mock()
     with advisor_gc.profile_advisor_gc("Smart Energy Advisor", logger, threshold_ms=0):
         pass
-    assert logger.warning.call_count == 3
-    assert "GC trigger context" in logger.warning.call_args.args[0]
+    assert logger.debug.call_count == 3
+    assert "GC trigger context" in logger.debug.call_args.args[0]
 
 
 def test_peak_rss_is_optional_when_resource_is_unavailable(monkeypatch):
@@ -61,11 +61,11 @@ def test_peak_rss_is_optional_when_resource_is_unavailable(monkeypatch):
     logger = Mock()
     with advisor_gc.profile_advisor_gc("Daily Advisor", logger, threshold_ms=0):
         pass
-    assert logger.warning.call_count == 3
-    pressure_log = logger.warning.call_args_list[1]
+    assert logger.debug.call_count == 3
+    pressure_log = logger.debug.call_args_list[1]
     assert "GC pressure" in pressure_log.args[0]
     assert pressure_log.args[-2:] == (None, None)
-    assert "GC trigger context" in logger.warning.call_args.args[0]
+    assert "GC trigger context" in logger.debug.call_args.args[0]
 
 
 def test_gen2_trigger_context_is_bounded_and_does_not_keep_frames(monkeypatch):
@@ -79,8 +79,8 @@ def test_gen2_trigger_context_is_bounded_and_does_not_keep_frames(monkeypatch):
             callback("start", {"generation": 2})
             callback("stop", {"generation": 2, "collected": 0})
     assert tuple(gc.callbacks) == callbacks_before
-    assert logger.warning.call_count == 3
-    trigger_log = logger.warning.call_args
+    assert logger.debug.call_count == 3
+    trigger_log = logger.debug.call_args
     assert "GC trigger context" in trigger_log.args[0]
     assert len(trigger_log.args[2]) == 3
     assert all(len(site) == 3 for site in trigger_log.args[2])
@@ -93,4 +93,32 @@ def test_allocated_blocks_can_be_unavailable(monkeypatch):
     logger = Mock()
     with advisor_gc.profile_advisor_gc("Daily Advisor", logger, threshold_ms=0):
         pass
-    assert logger.warning.call_args.args[-2:] == (None, None)
+    assert logger.debug.call_args.args[-2:] == (None, None)
+
+
+def test_slow_warning_cooldown_and_debug_details(monkeypatch, caplog):
+    from custom_components.nl_day_ahead_prices import advisor_gc
+
+    logger = logging.getLogger("test.enerprice.slow")
+    monkeypatch.setattr(advisor_gc, "_last_warning", {})
+    now = 0.0
+    monkeypatch.setattr(advisor_gc, "perf_counter", lambda: now)
+    monkeypatch.setattr(advisor_gc, "thread_time", lambda: 0.0)
+    with caplog.at_level(logging.WARNING, logger=logger.name):
+        with profile_advisor_gc("Smart Energy Advisor", logger):
+            now = 0.4
+    assert len(caplog.records) == 1
+    assert "400.0 ms estimated off-CPU" in caplog.text
+    assert "0.0 ms GC wall" in caplog.text
+    caplog.clear()
+    with caplog.at_level(logging.DEBUG, logger=logger.name):
+        for label in ("Smart Energy Advisor", "Daily Advisor"):
+            with profile_advisor_gc(label, logger, threshold_ms=0):
+                pass
+    assert [r.levelno for r in caplog.records].count(logging.DEBUG) == 6
+    warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+    assert len(warnings) == 1 and "Daily Advisor" in warnings[0].message
+    now += 1801
+    with profile_advisor_gc("Smart Energy Advisor", logger, threshold_ms=0):
+        pass
+    assert "Smart Energy Advisor slow" in caplog.records[-1].message
